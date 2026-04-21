@@ -1,28 +1,44 @@
 import './App.css'
+import Tarjeta from './Tarjeta';
 
 function App() {
-  const nombre = "Angel";
-  const carrera = "Ingenieria en sistemas";
-  const edad = 20;
+  
+  const personas = [
+    {
+      nombre: "Angel",
+      carrera: "ingenieria en sistemas",
+      edad: 20,
+      imagen: "imagenes/yo.jpg"
+    },
+    {
+      nombre: "Lucan",
+      carrera: "ingenieria en software",
+      edad: 26,
+      imagen: "https://picsum.photos/id/6/300/200"
+    },
+    {
+      nombre: "Adriana",
+      carrera: "diseño textil",
+      edad: 19,
+      imagen: "https://picsum.photos/id/2/300/200"
+    }
+  ];
 
-  const mensaje = edad >= 18 ? "Eres mayor de edad" : "Eres menor de edad";
 
   return (
     <div className="contenedor">
-      <div className="tarjeta">
-        <h1>Mi Perfil</h1>
+      {
+        personas.map((persona, index) => (
+          <Tarjeta
+            key={index}
+            nombre={persona.nombre}
+            carrera={persona.carrera}
+            edad={persona.edad}
+            imagen={persona.imagen}
+          />
+        ))
+      }
 
-        <img
-          src="/imagenes/yo.jpg"
-          alt="Mi foto"
-          className="imagen"
-        />
-
-        <p><strong>Nombre:</strong> {nombre}</p>
-        <p><strong>Carrera:</strong> {carrera}</p>
-        <p><strong>Edad:</strong> {edad}</p>
-        <p>{mensaje}</p>
-      </div>
     </div>
   );
 }

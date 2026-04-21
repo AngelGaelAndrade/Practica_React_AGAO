@@ -2,8 +2,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;        
+  gap: 32px;              
   height: 100vh;
-  background-color: #0a1200 ;
+  background-color: #0a1200;
   background-image:
     repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 41px),
     repeating-linear-gradient(90deg, transparent, transparent 38px, rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 41px);
